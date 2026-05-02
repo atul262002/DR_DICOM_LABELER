@@ -1,0 +1,29 @@
+# DR fundus labeler — API + UI (built static assets served by Express).
+# Usage from repo root:
+#   docker compose up -d --build
+# Open http://localhost:3847 (or set DICOM_LABELER_PORT).
+#
+# Orthanc on the host: ORTHANC_URL=http://host.docker.internal:8042 (default below).
+# Orthanc in Docker on same compose network: ORTHANC_URL=http://orthanc:8042
+
+services:
+  dicom-labeler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dicom-labeler:latest
+    container_name: dicom-labeler
+    restart: always
+    ports:
+      - "${DICOM_LABELER_PORT:-3847}:3847"
+    environment:
+      NODE_ENV: production
+      PORT: "3847"
+      DATA_DIR: /app/data
+      ORTHANC_URL: ${ORTHANC_URL:-http://localhost:8042}
+      ORTHANC_USER: ${ORTHANC_USER:-}
+      ORTHANC_PASSWORD: ${ORTHANC_PASSWORD:-}
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
