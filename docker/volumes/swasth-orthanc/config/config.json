@@ -1,0 +1,34 @@
+{
+  "StorageDirectory": "/var/lib/orthanc/db",
+  "ConcurrentJobs": 8,
+  "HttpThreadsCount": 16,
+  "HttpCompressionEnabled": true,
+  "RemoteAccessAllowed": true,
+  "AuthenticationEnabled": false,
+  "RegisteredUsers": {
+  	"admin": "admin"
+  },
+  "HttpsCACertificates": "/etc/ssl/certs/ca-certificates.crt",
+  "Plugins": [
+    "/run/orthanc/plugins",
+    "/usr/share/orthanc/plugins"
+  ],
+  "Gdcm": {
+    "Throttling": 8,
+    "RestrictTransferSyntaxes": [
+      "1.2.840.10008.1.2.4.90",
+      "1.2.840.10008.1.2.4.91",
+      "1.2.840.10008.1.2.4.92",
+      "1.2.840.10008.1.2.4.93"
+    ]
+  },
+  "DicomWeb": {
+    "PublicRoot": "/dicom-web/",
+    "Enable": true
+  },
+  "UserContentType" : {
+    "groundTruth" : [1025, "application/json"],
+    "modelOutput" : [1026, "application/json"],
+    "existingModelOutput" : [1027, "application/json"]
+  }
+}

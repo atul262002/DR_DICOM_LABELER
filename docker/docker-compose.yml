@@ -1,0 +1,92 @@
+services:
+  swasth-orthanc:
+    image: orthancteam/orthanc
+    container_name: swasth-orthanc
+    restart: always
+    network_mode: host
+    # ports:
+    #   - "4242:4242"
+    #   - "8042:8042"
+    volumes:
+      - ./volumes/swasth-orthanc/config/config.json:/etc/orthanc/orthanc.json
+      - ./volumes/swasth-orthanc/media:/var/lib/orthanc/db
+  
+  # swasth-redis:
+  #   image: redis:7.4.2
+  #   container_name: swasth-redis
+  #   restart: always
+  #   network_mode: host
+  #   ports:
+  #     - "6379:6379"
+
+  # swasth-backend-worker:
+  #   image: swasth-backend
+  #   container_name: swasth-backend-worker
+  #   restart: always
+  #   network_mode: host
+  #   # ports:
+  #   #   - "8000:8000"
+  #   volumes:
+  #     - ./volumes/swasth-backend/volume:/backend/volume
+  #   environment:
+  #     APP_MODE: "PRODUCTION"
+  #     DEBUG: "False"
+  #     SECRET_KEY: "this-is-super-secret"
+  #     EMAIL_SERVICE_API_KEY: "this-is-another-super-secret"
+  #     APP_NAME: "CoE AiH Data Portal"
+  #     USER_SELF_REGISTRATION_ENABLED: "False"
+  #     CS__ALLOWED_HOSTS: "coe-aih.apps.iitd.ac.in"
+  #     CS__CORS_ORIGIN_WHITELIST: "http://localhost:3000,http://coe-aih.apps.iitd.ac.in"
+  #     FRONTEND_BASE_URL: "coe-aih.apps.iitd.ac.in"
+  #     BACKEND_BASE_URL: "coe-aih.apps.iitd.ac.in"
+  #     CLOUD_STORAGE_BASE_URL: "coe-aih.apps.iitd.ac.in/media"
+  #     REDIS_HOST: "localhost"
+  #     REDIS_PORT: "6379"
+  #     REDIS_DB: "0"
+  #     REDIS_PASSWORD: "None"
+  #     HOST_ORGANIZATION_NAME: "IIT Delhi"
+  #     DICOM_WEB_BASE_URL: "http://localhost:8042/dicom-web"
+  #     ORTHANC_BASE_URL: "http://localhost:8042"
+  #     MODEL_URL: "http://localhost:8001/foo"
+  #     MAMMO_MODEL_WRAPPER_BASE_URL: "http://localhost:8001"
+  #     GBC_MODEL_WRAPPER_BASE_URL: "http://localhost:8002"
+  #     CXR_MODEL_WRAPPER_BASE_URL: "http://localhost:8003"
+
+  # swasth-backend-main:
+  #   image: swasth-backend
+  #   container_name: swasth-backend-main
+  #   restart: always
+  #   network_mode: host
+  #   # ports:
+  #   #   - "8000:8000"
+  #   volumes:
+  #     - ./volumes/swasth-backend/volume:/backend/volume
+  #   environment:
+  #     APP_MODE: "PRODUCTION"
+  #     DEBUG: "False"
+  #     SECRET_KEY: "this-is-super-secret"
+  #     EMAIL_SERVICE_API_KEY: "this-is-another-super-secret"
+  #     APP_NAME: "CoE AiH Data Portal"
+  #     USER_SELF_REGISTRATION_ENABLED: "False"
+  #     CS__ALLOWED_HOSTS: "coe-aih.apps.iitd.ac.in"
+  #     CS__CORS_ORIGIN_WHITELIST: "http://localhost:3000,http://coe-aih.apps.iitd.ac.in"
+  #     FRONTEND_BASE_URL: "coe-aih.apps.iitd.ac.in"
+  #     BACKEND_BASE_URL: "coe-aih.apps.iitd.ac.in"
+  #     CLOUD_STORAGE_BASE_URL: "coe-aih.apps.iitd.ac.in/media"
+  #     REDIS_HOST: "localhost"
+  #     REDIS_PORT: "6379"
+  #     REDIS_DB: "0"
+  #     REDIS_PASSWORD: "None"
+  #     HOST_ORGANIZATION_NAME: "IIT Delhi"
+  #     DICOM_WEB_BASE_URL: "http://localhost:8042/dicom-web"
+  #     ORTHANC_BASE_URL: "http://localhost:8042"
+  #     MODEL_URL: "http://localhost:8001/foo"
+  #     MAMMO_MODEL_WRAPPER_BASE_URL: "http://localhost:8001"
+  #     GBC_MODEL_WRAPPER_BASE_URL: "http://localhost:8002"
+  #     CXR_MODEL_WRAPPER_BASE_URL: "http://localhost:8003"
+
+  # # midream_frontend_ohif:
+  #   image: midream_frontend_ohif
+  #   container_name: midream_frontend_ohif
+  #   restart: always
+  #   network_mode: host
