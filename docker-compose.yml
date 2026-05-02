@@ -20,7 +20,7 @@ services:
       NODE_ENV: production
       PORT: "3847"
       DATA_DIR: /app/data
-      ORTHANC_URL: ${ORTHANC_URL:-http://localhost:8042}
+      ORTHANC_URL: ${ORTHANC_URL:-http://host.docker.internal:8042}
       ORTHANC_USER: ${ORTHANC_USER:-}
       ORTHANC_PASSWORD: ${ORTHANC_PASSWORD:-}
     volumes:
